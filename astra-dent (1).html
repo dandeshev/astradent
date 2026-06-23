@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Astra Dent — Стоматология нового уровня. Астана.</title>
+<meta name="description" content="Astra Dent — технологичная стоматологическая клиника в Астане. Имплантация, выравнивание, эстетика. Стандарты топ-клиник Дубая и Сеула."/>
+<meta property="og:title" content="Astra Dent — Стоматология нового уровня"/>
+<meta property="og:description" content="Диагностика, имплантация, эстетическая стоматология. Астана."/>
+<meta property="og:type" content="website"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dentist","name":"Astra Dent","description":"Технологичная стоматологическая клиника","address":{"@type":"PostalAddress","addressLocality":"Астана","addressCountry":"KZ"},"telephone":"+77018889360","openingHours":"Mo-Su 09:00-21:00"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050505;
+  --bg2:#111111;
+  --bg3:#1A1A1A;
+  --blue:#2D8CFF;
+  --blue-dim:rgba(45,140,255,0.12);
+  --blue-glow:rgba(45,140,255,0.25);
+  --white:#FFFFFF;
+  --w60:rgba(255,255,255,0.6);
+  --w30:rgba(255,255,255,0.3);
+  --w08:rgba(255,255,255,0.08);
+  --w04:rgba(255,255,255,0.04);
+  --border:rgba(255,255,255,0.07);
+  --border-blue:rgba(45,140,255,0.3);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--blue);color:#fff}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#333;border-radius:2px}
+
+/* ─── UTILITIES ─── */
+.u-label{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--blue)}
+.u-line{display:inline-block;width:24px;height:1px;background:var(--blue);vertical-align:middle;margin-right:10px}
+.u-muted{color:var(--w60)}
+.container{max-width:1280px;margin:0 auto;padding:0 40px}
+@media(max-width:768px){.container{padding:0 20px}}
+
+/* ─── SCANLINE INTRO ─── */
+#scanline{position:fixed;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--blue),transparent);z-index:9999;animation:scan .8s cubic-bezier(.4,0,.2,1) forwards;pointer-events:none}
+@keyframes scan{0%{top:0;opacity:1}100%{top:100vh;opacity:0}}
+
+/* ─── CURSOR ─── */
+#cursor{position:fixed;width:8px;height:8px;background:var(--blue);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .1s,width .25s,height .25s,background .25s}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--blue-glow);border-radius:50%;pointer-events:none;z-index:9997;transform:translate(-50%,-50%);transition:transform .18s cubic-bezier(.4,0,.2,1),width .3s,height .3s,border-color .3s}
+@media(max-width:900px){#cursor,#cursor-ring{display:none}}
+
+/* ─── NAV ─── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 40px;height:68px;display:flex;align-items:center;justify-content:space-between;transition:background .4s,border-bottom .4s}
+#nav.solid{background:rgba(5,5,5,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-mark{width:34px;height:34px;border:1px solid var(--blue);border-radius:3px;display:flex;align-items:center;justify-content:center}
+.nav-logo-text{font-size:15px;font-weight:800;letter-spacing:.04em;color:var(--white)}
+.nav-logo-sub{font-size:9px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--w30);display:block;margin-top:1px}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-link{font-size:13px;font-weight:500;color:var(--w60);text-decoration:none;letter-spacing:.02em;transition:color .2s;position:relative}
+.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--blue);transition:width .25s}
+.nav-link:hover{color:var(--white)}.nav-link:hover::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:7px;font-family:'Manrope',sans-serif;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:all .25s;border:none;outline:none}
+.btn-blue{background:var(--blue);color:#fff;padding:11px 22px;border-radius:2px}
+.btn-blue:hover{background:#4fa0ff;transform:translateY(-1px);box-shadow:0 8px 24px var(--blue-glow)}
+.btn-ghost{background:transparent;color:var(--w60);padding:10px 18px;border:1px solid var(--border);border-radius:2px}
+.btn-ghost:hover{border-color:var(--blue-glow);color:var(--white)}
+.btn-lg{font-size:13px;padding:15px 32px;border-radius:2px}
+#burger{display:none;background:none;border:none;cursor:pointer;padding:4px;color:var(--white)}
+@media(max-width:900px){.nav-links,.nav-cta{display:none}#burger{display:block}}
+@media(max-width:400px){#nav{padding:0 20px}}
+
+/* ─── MOBILE MENU ─── */
+#mob-menu{display:none;position:fixed;inset:0;z-index:990;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:28px}
+#mob-menu.open{display:flex}
+.mob-link{font-size:28px;font-weight:800;color:var(--white);text-decoration:none;letter-spacing:-.02em;transition:color .2s}
+.mob-link:hover{color:var(--blue)}
+
+/* ─── HERO ─── */
+#hero{position:relative;height:100vh;min-height:640px;display:flex;align-items:center;overflow:hidden;background:var(--bg)}
+.hero-video-bg{position:absolute;inset:0;z-index:0}
+.hero-video-bg video{width:100%;height:100%;object-fit:cover;opacity:.18}
+.hero-video-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,5,5,.85) 40%,rgba(5,5,5,.4) 100%)}
+/* animated grid overlay */
+.hero-grid{position:absolute;inset:0;z-index:1;background-image:linear-gradient(rgba(45,140,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(45,140,255,.04) 1px,transparent 1px);background-size:60px 60px;animation:gridShift 20s linear infinite}
+@keyframes gridShift{0%{background-position:0 0}100%{background-position:60px 60px}}
+.hero-content{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:0 40px;width:100%}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--border-blue);border-radius:100px;margin-bottom:32px;animation:fadeUp .8s .3s both}
+.hero-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+.hero-h1{font-size:clamp(3rem,6.5vw,7rem);font-weight:800;line-height:1.0;letter-spacing:-.035em;margin-bottom:28px;animation:fadeUp .8s .45s both}
+.hero-h1 .accent{color:var(--blue);display:block}
+.hero-sub{font-size:17px;font-weight:400;color:var(--w60);line-height:1.7;max-width:480px;margin-bottom:44px;animation:fadeUp .8s .6s both}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;animation:fadeUp .8s .75s both}
+.hero-stats{position:absolute;bottom:48px;right:40px;display:flex;gap:48px;z-index:2;animation:fadeUp .8s .9s both}
+.hero-stat-n{font-size:36px;font-weight:800;letter-spacing:-.04em;color:var(--white);line-height:1}
+.hero-stat-l{font-size:11px;font-weight:500;color:var(--w30);letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.hero-scroll{position:absolute;bottom:48px;left:40px;z-index:2;display:flex;align-items:center;gap:12px;animation:fadeUp .8s 1.1s both}
+.hero-scroll-line{width:32px;height:1px;background:var(--blue)}
+.hero-scroll-txt{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--w30)}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){.hero-stats{position:static;margin-top:40px;gap:28px}.hero-scroll{display:none}.hero-h1{font-size:clamp(2.4rem,9vw,3.8rem)}}
+
+/* ─── SECTION BASE ─── */
+.section-dark{background:var(--bg);padding:120px 0}
+.section-mid{background:var(--bg2);padding:120px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+@media(max-width:768px){.section-dark,.section-mid{padding:80px 0}}
+.section-header{margin-bottom:72px}
+
+/* ─── FEATURES GRID ─── */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+@media(max-width:900px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.feat-grid{grid-template-columns:1fr}}
+.feat-card{background:var(--bg);padding:44px 36px;position:relative;overflow:hidden;transition:background .3s}
+.feat-card::before{content:'';position:absolute;inset:0;background:var(--blue-dim);opacity:0;transition:opacity .35s}
+.feat-card:hover{background:var(--bg2)}.feat-card:hover::before{opacity:1}
+.feat-icon{width:48px;height:48px;border:1px solid var(--border-blue);border-radius:6px;display:flex;align-items:center;justify-content:center;margin-bottom:28px;color:var(--blue);transition:background .3s,border-color .3s}
+.feat-card:hover .feat-icon{background:var(--blue);border-color:var(--blue);color:#fff}
+.feat-title{font-size:17px;font-weight:700;margin-bottom:10px;letter-spacing:-.01em}
+.feat-desc{font-size:14px;color:var(--w60);line-height:1.72}
+.feat-num{position:absolute;bottom:24px;right:28px;font-size:48px;font-weight:800;color:var(--w04);letter-spacing:-.04em;pointer-events:none;user-select:none}
+
+/* ─── SERVICES ─── */
+.srv-list{border-top:1px solid var(--border)}
+.srv-item{display:grid;grid-template-columns:80px 1fr auto;align-items:center;gap:32px;padding:28px 0;border-bottom:1px solid var(--border);cursor:default;transition:all .25s;position:relative}
+.srv-item::before{content:'';position:absolute;left:0;right:0;top:0;bottom:0;background:var(--blue-dim);opacity:0;transition:opacity .3s;pointer-events:none}
+.srv-item:hover::before{opacity:1}
+.srv-item:hover .srv-arrow{transform:translateX(6px);color:var(--blue)}
+.srv-item:hover .srv-name{color:var(--white)}
+.srv-idx{font-size:11px;font-weight:700;letter-spacing:.15em;color:var(--w30)}
+.srv-name{font-size:20px;font-weight:700;letter-spacing:-.02em;color:rgba(255,255,255,.85);transition:color .25s}
+.srv-tag{font-size:12px;color:var(--w30);margin-top:3px}
+.srv-arrow{color:var(--w30);transition:transform .3s,color .3s}
+@media(max-width:600px){.srv-item{grid-template-columns:40px 1fr auto;gap:16px}.srv-name{font-size:16px}}
+
+/* ─── ABOUT SPLIT ─── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr}}
+.about-vis{background:var(--bg3);position:relative;min-height:560px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.about-vis-inner{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+/* animated rings */
+.ring{position:absolute;border:1px solid var(--border-blue);border-radius:50%;animation:ringPulse 4s ease-in-out infinite}
+.ring-1{width:200px;height:200px;animation-delay:0s}
+.ring-2{width:320px;height:320px;animation-delay:.6s;opacity:.6}
+.ring-3{width:440px;height:440px;animation-delay:1.2s;opacity:.3}
+@keyframes ringPulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.04);opacity:1}}
+.about-center-icon{width:80px;height:80px;border:1px solid var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--blue);z-index:2}
+.about-text{padding:80px 64px;display:flex;flex-direction:column;justify-content:center}
+@media(max-width:900px){.about-text{padding:60px 32px}.about-vis{min-height:360px}}
+
+/* ─── COUNTERS ─── */
+.counters-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+@media(max-width:768px){.counters-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:400px){.counters-grid{grid-template-columns:1fr}}
+.counter-cell{background:var(--bg2);padding:52px 40px;text-align:center}
+.counter-n{font-size:clamp(2.8rem,5vw,4.5rem);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--white)}
+.counter-n span{color:var(--blue)}
+.counter-l{font-size:13px;font-weight:500;color:var(--w30);margin-top:10px;letter-spacing:.05em}
+
+/* ─── DOCTORS ─── */
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--border)}
+.doc-card{background:var(--bg2);overflow:hidden;position:relative;cursor:default}
+.doc-card:hover .doc-overlay{opacity:1}
+.doc-card:hover .doc-img-bg{transform:scale(1.04)}
+.doc-img-wrap{aspect-ratio:3/4;overflow:hidden;position:relative;background:var(--bg3)}
+.doc-img-bg{width:100%;height:100%;background:linear-gradient(160deg,var(--bg3) 0%,#0d1520 100%);transition:transform .6s cubic-bezier(.4,0,.2,1);display:flex;align-items:flex-end;justify-content:center;position:relative}
+.doc-avatar{position:absolute;bottom:0;display:flex;align-items:center;justify-content:center;width:100%}
+.doc-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(45,140,255,.15) 0%,transparent 60%);opacity:0;transition:opacity .4s}
+.doc-info{padding:24px}
+.doc-name{font-size:17px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
+.doc-spec{font-size:13px;color:var(--blue);font-weight:600;margin-bottom:6px}
+.doc-exp{font-size:12px;color:var(--w30)}
+.doc-btn{width:100%;margin-top:16px;justify-content:center;background:var(--bg3);color:var(--w60);padding:12px;border-radius:2px;border:1px solid var(--border);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:7px;cursor:pointer;transition:all .25s}
+.doc-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* ─── BEFORE/AFTER ─── */
+.ba-wrap{position:relative;overflow:hidden;border-radius:4px;user-select:none;cursor:col-resize;border:1px solid var(--border)}
+.ba-before,.ba-after{position:absolute;inset:0}
+.ba-before{z-index:1;overflow:hidden}
+.ba-after{z-index:0}
+.ba-img{width:100%;height:100%;object-fit:cover;display:block}
+.ba-before-inner{width:100%;height:100%;overflow:hidden;position:relative}
+.ba-before-inner .ba-img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.ba-divider{position:absolute;top:0;bottom:0;z-index:2;width:2px;background:var(--white);cursor:col-resize;transform:translateX(-50%)}
+.ba-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;background:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(0,0,0,.4);color:var(--bg)}
+.ba-label{position:absolute;top:16px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:100px;z-index:3}
+.ba-label-before{left:16px;background:var(--bg);color:var(--w60);border:1px solid var(--border)}
+.ba-label-after{right:16px;background:var(--blue);color:#fff}
+
+/* ─── EQUIPMENT ─── */
+.eq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border)}
+@media(max-width:700px){.eq-grid{grid-template-columns:1fr}}
+.eq-card{background:var(--bg);padding:48px 40px;position:relative;overflow:hidden;transition:background .3s}
+.eq-card:hover{background:var(--bg2)}
+.eq-card-accent{position:absolute;top:0;left:0;width:3px;height:0;background:var(--blue);transition:height .4s cubic-bezier(.4,0,.2,1)}
+.eq-card:hover .eq-card-accent{height:100%}
+.eq-num{font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--blue);margin-bottom:20px}
+.eq-title{font-size:22px;font-weight:700;letter-spacing:-.03em;margin-bottom:14px}
+.eq-desc{font-size:14px;color:var(--w60);line-height:1.72}
+
+/* ─── VIDEO SECTION ─── */
+.video-section{position:relative;height:480px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.video-section video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.25}
+.video-section::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,transparent 30%,transparent 70%,var(--bg) 100%);z-index:1}
+.video-content{position:relative;z-index:2;text-align:center;padding:0 20px}
+.play-btn{width:80px;height:80px;border:1px solid var(--blue-glow);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;margin:0 auto 28px;position:relative}
+.play-btn::before{content:'';position:absolute;inset:-8px;border:1px solid var(--border-blue);border-radius:50%;animation:playRing 2s ease-in-out infinite}
+@keyframes playRing{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.08);opacity:1}}
+.play-btn:hover{background:var(--blue);border-color:var(--blue);box-shadow:0 0 40px var(--blue-glow)}
+.play-btn svg{margin-left:4px}
+
+/* ─── REVIEWS ─── */
+.rev-track-wrap{overflow:hidden}
+.rev-track{display:flex;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.rev-slide{min-width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+@media(max-width:900px){.rev-slide{grid-template-columns:1fr}}
+.rev-card{background:var(--bg2);padding:40px 36px}
+.rev-stars{color:var(--blue);letter-spacing:3px;margin-bottom:20px;font-size:14px}
+.rev-text{font-size:15px;line-height:1.75;color:var(--w60);margin-bottom:28px;font-style:italic}
+.rev-author{display:flex;align-items:center;gap:12px;padding-top:20px;border-top:1px solid var(--border)}
+.rev-avatar{width:38px;height:38px;border-radius:50%;background:var(--bg3);border:1px solid var(--border-blue);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--blue)}
+.rev-name{font-size:14px;font-weight:700}
+.rev-meta{font-size:12px;color:var(--w30);margin-top:2px}
+.rev-controls{display:flex;align-items:center;gap:12px;margin-top:40px}
+.rev-btn{width:44px;height:44px;border:1px solid var(--border);border-radius:50%;background:none;cursor:pointer;color:var(--white);display:flex;align-items:center;justify-content:center;transition:all .25s}
+.rev-btn:hover{border-color:var(--blue);background:var(--blue-dim)}
+.rev-dot{width:4px;height:4px;border-radius:50%;background:var(--border);border:none;cursor:pointer;transition:all .25s;padding:0}
+.rev-dot.on{background:var(--blue);width:20px;border-radius:2px}
+
+/* ─── FAQ ─── */
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{width:100%;text-align:left;background:none;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:28px 0;font-family:'Manrope',sans-serif;font-size:16px;font-weight:600;color:var(--white);letter-spacing:-.01em;transition:color .2s;gap:20px}
+.faq-q:hover{color:var(--blue)}
+.faq-icon{width:28px;height:28px;flex-shrink:0;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .3s;color:var(--w60)}
+.faq-item.open .faq-icon{background:var(--blue);border-color:var(--blue);color:#fff;transform:rotate(45deg)}
+.faq-a{display:none;font-size:15px;color:var(--w60);line-height:1.78;padding-bottom:28px;max-width:720px}
+.faq-item.open .faq-a{display:block}
+
+/* ─── CONTACTS ─── */
+.contacts-grid{display:grid;grid-template-columns:1fr 1.8fr;gap:0}
+@media(max-width:900px){.contacts-grid{grid-template-columns:1fr}}
+.contacts-info{padding:80px 64px;border-right:1px solid var(--border)}
+@media(max-width:900px){.contacts-info{padding:60px 32px;border-right:none;border-bottom:1px solid var(--border)}}
+.contact-item{margin-bottom:36px}
+.contact-label{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.contact-val{font-size:22px;font-weight:700;letter-spacing:-.03em;color:var(--white)}
+.contact-val a{color:var(--white);text-decoration:none;transition:color .2s}.contact-val a:hover{color:var(--blue)}
+.contact-sub{font-size:14px;color:var(--w30);margin-top:4px}
+.contacts-map{position:relative;overflow:hidden}
+.map-inner{position:relative;overflow:hidden}
+.map-inner iframe{display:block;width:100%;height:480px;border:none;filter:grayscale(1) invert(1) contrast(.9) brightness(.9)}
+@media(max-width:900px){.map-inner iframe{height:360px}}
+
+/* ─── CTA BAND ─── */
+.cta-band{background:var(--blue);padding:80px 40px;text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(255,255,255,.08) 0%,transparent 70%);pointer-events:none}
+.cta-h{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;letter-spacing:-.04em;margin-bottom:16px}
+.cta-sub{font-size:17px;color:rgba(255,255,255,.75);margin-bottom:40px}
+.btn-white{background:#fff;color:var(--blue);font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:16px 36px;border-radius:2px;display:inline-flex;align-items:center;gap:8px;transition:all .25s;text-decoration:none;border:none;cursor:pointer}
+.btn-white:hover{background:rgba(255,255,255,.9);transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,0,0,.2)}
+.btn-white-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:15px 32px;border-radius:2px;display:inline-flex;align-items:center;gap:8px;transition:all .25s;text-decoration:none;cursor:pointer}
+.btn-white-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.7)}
+
+/* ─── FOOTER ─── */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:72px 0 36px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:56px}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.footer-grid{grid-template-columns:1fr}}
+.footer-col-label{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--w30);margin-bottom:16px}
+.footer-link{display:block;font-size:14px;color:var(--w60);text-decoration:none;margin-bottom:10px;transition:color .2s}
+.footer-link:hover{color:var(--white)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px;border-top:1px solid var(--border);font-size:13px;color:var(--w30);flex-wrap:wrap;gap:12px}
+
+/* ─── MODAL ─── */
+#modal{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .35s}
+#modal.show{pointer-events:all;opacity:1}
+#modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(8px)}
+#modal-box{position:relative;width:92%;max-width:480px;background:var(--bg2);border:1px solid var(--border-blue);border-radius:4px;padding:52px 44px;transform:translateY(20px);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+#modal.show #modal-box{transform:translateY(0)}
+.modal-close{position:absolute;top:18px;right:18px;background:none;border:none;cursor:pointer;color:var(--w30);transition:color .2s;padding:4px}
+.modal-close:hover{color:var(--white)}
+.modal-label{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--w30);margin-bottom:8px;display:block}
+.modal-input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:2px;padding:14px 16px;font-size:15px;font-family:'Manrope',sans-serif;color:var(--white);outline:none;transition:border-color .2s;margin-bottom:16px}
+.modal-input::placeholder{color:var(--w30)}
+.modal-input:focus{border-color:var(--blue)}
+.modal-agree{font-size:12px;color:var(--w30);text-align:center;margin-top:12px;line-height:1.6}
+.success-icon{width:60px;height:60px;border-radius:50%;background:var(--blue-dim);border:1px solid var(--border-blue);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;color:var(--blue)}
+#modal-success{display:none;text-align:center}
+
+/* ─── FADE REVEAL ─── */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}.reveal-d3{transition-delay:.3s}
+
+/* ─── PARALLAX SECTION ─── */
+.parallax-section{position:relative;height:460px;overflow:hidden;display:flex;align-items:center}
+.parallax-bg{position:absolute;inset:-20%;width:140%;height:140%;background:radial-gradient(ellipse at 30% 50%,rgba(45,140,255,.08) 0%,transparent 60%),linear-gradient(135deg,var(--bg3) 0%,var(--bg) 100%);will-change:transform}
+.parallax-content{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;width:100%}
+.parallax-visual{position:relative;height:340px;border:1px solid var(--border-blue);border-radius:4px;overflow:hidden;background:var(--bg3);display:flex;align-items:center;justify-content:center}
+
+/* ─── FAQ GRID ─── */
+.faq-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:80px;}
+
+/* ─── BA GRID ─── */
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+
+/* ─── FLOAT ANIM ─── */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .parallax-content{grid-template-columns:1fr;gap:40px;}
+  .parallax-section{height:auto;padding:80px 0;}
+  .faq-grid{grid-template-columns:1fr;gap:40px;}
+  .about-text{padding:60px 32px;}
+  .about-vis{min-height:320px;}
+  .contacts-info{padding:60px 32px;border-right:none;border-bottom:1px solid var(--border);}
+}
+@media(max-width:700px){
+  .ba-grid{grid-template-columns:1fr;}
+  .doc-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:540px){
+  .doc-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:20px;}
+  .hero-stat-n{font-size:26px;}
+  .cta-band{padding:60px 24px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Scanline intro -->
+<div id="scanline"></div>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Mobile menu -->
+<div id="mob-menu">
+  <a href="#services" class="mob-link" onclick="closeMob()">Услуги</a>
+  <a href="#about" class="mob-link" onclick="closeMob()">О нас</a>
+  <a href="#doctors" class="mob-link" onclick="closeMob()">Врачи</a>
+  <a href="#results" class="mob-link" onclick="closeMob()">Результаты</a>
+  <a href="#contacts" class="mob-link" onclick="closeMob()">Контакты</a>
+  <div style="display:flex;gap:10px;margin-top:12px;">
+    <a href="tel:+77018889360" class="btn btn-blue btn-lg">Позвонить</a>
+    <a href="https://wa.me/77018889360" target="_blank" class="btn btn-ghost btn-lg">WhatsApp</a>
+  </div>
+</div>
+
+<!-- ─── NAV ─── -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" color="#2D8CFF"><path d="M12 2C8 2 4 5.5 4 10.5C4 14 5.5 16.5 8 18.5L9 21H15L16 18.5C18.5 16.5 20 14 20 10.5C20 5.5 16 2 12 2Z"/><circle cx="12" cy="10" r="2.5" fill="#2D8CFF" stroke="none"/></svg>
+    </div>
+    <div>
+      <div class="nav-logo-text">ASTRA DENT</div>
+      <span class="nav-logo-sub">Астана</span>
+    </div>
+  </a>
+
+  <div class="nav-links">
+    <a href="#services" class="nav-link">Услуги</a>
+    <a href="#about" class="nav-link">Клиника</a>
+    <a href="#doctors" class="nav-link">Врачи</a>
+    <a href="#results" class="nav-link">Результаты</a>
+    <a href="#equipment" class="nav-link">Технологии</a>
+    <a href="#contacts" class="nav-link">Контакты</a>
+  </div>
+
+  <div class="nav-cta">
+    <a href="tel:+77018889360" class="btn btn-ghost" style="font-size:12px;padding:10px 16px;">
+      <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 5h2l3 6-1.5 2.5A14 14 0 0014.5 19L17 17.5l6 3v2a2 2 0 01-2 2A18 18 0 013 5z"/></svg>
+      +7 701 888 93 60
+    </a>
+    <button onclick="openModal()" class="btn btn-blue">Записаться</button>
+  </div>
+
+  <button id="burger" onclick="toggleMob()" aria-label="Меню">
+    <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-video-bg">
+    <!-- Real video would go here; using animated SVG as fallback -->
+    <svg viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;opacity:.4">
+      <defs>
+        <radialGradient id="hg1" cx="30%" cy="60%" r="50%"><stop offset="0%" stop-color="#2D8CFF" stop-opacity=".15"/><stop offset="100%" stop-color="#050505" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hg2" cx="80%" cy="30%" r="40%"><stop offset="0%" stop-color="#2D8CFF" stop-opacity=".08"/><stop offset="100%" stop-color="#050505" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1440" height="900" fill="#050505"/>
+      <rect width="1440" height="900" fill="url(#hg1)"/>
+      <rect width="1440" height="900" fill="url(#hg2)"/>
+      <!-- Animated scan lines -->
+      <g opacity=".06" stroke="#2D8CFF" stroke-width=".5">
+        <line x1="0" y1="150" x2="1440" y2="150"><animate attributeName="y1" values="150;900;150" dur="8s" repeatCount="indefinite"/><animate attributeName="y2" values="150;900;150" dur="8s" repeatCount="indefinite"/></line>
+        <line x1="0" y1="450" x2="1440" y2="450"><animate attributeName="y1" values="450;0;450" dur="11s" repeatCount="indefinite"/><animate attributeName="y2" values="450;0;450" dur="11s" repeatCount="indefinite"/></line>
+      </g>
+      <!-- Abstract tooth/arc shapes -->
+      <path d="M900 200 Q1000 100 1100 200 Q1150 280 1120 380 L1080 480 L920 480 L880 380 Q860 280 900 200Z" fill="none" stroke="#2D8CFF" stroke-width="1" opacity=".12">
+        <animate attributeName="opacity" values=".12;.22;.12" dur="5s" repeatCount="indefinite"/>
+      </path>
+      <circle cx="1000" cy="340" r="140" fill="none" stroke="#2D8CFF" stroke-width=".75" opacity=".07">
+        <animate attributeName="r" values="140;155;140" dur="7s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="1000" cy="340" r="200" fill="none" stroke="#2D8CFF" stroke-width=".5" opacity=".04">
+        <animate attributeName="r" values="200;220;200" dur="9s" repeatCount="indefinite"/>
+      </circle>
+    </svg>
+  </div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div>
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-dot"></div>
+        <span class="u-label">Астана · Стоматология нового поколения</span>
+      </div>
+
+      <h1 class="hero-h1">
+        Ваша улыбка —<br/>
+        <span class="accent">точная наука.</span>
+      </h1>
+
+      <p class="hero-sub">
+        Диагностика, имплантация, эстетическая стоматология. Технологии топ-клиник Дубая и Сеула — в Астане.
+      </p>
+
+      <div class="hero-actions">
+        <button onclick="openModal()" class="btn btn-blue btn-lg">
+          Бесплатная консультация
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <a href="https://wa.me/77018889360" target="_blank" class="btn btn-ghost btn-lg">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.401A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.96 7.96 0 01-4.073-1.116l-.292-.174-3.03.852.815-2.977-.19-.306A7.96 7.96 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-n">12+</div>
+        <div class="hero-stat-l">лет</div>
+      </div>
+      <div>
+        <div class="hero-stat-n">8K+</div>
+        <div class="hero-stat-l">пациентов</div>
+      </div>
+      <div>
+        <div class="hero-stat-n">98%</div>
+        <div class="hero-stat-l">довольны</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span class="hero-scroll-txt">Scroll</span>
+  </div>
+</section>
+
+<!-- ─── FEATURES ─── -->
+<section class="section-mid">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="u-label" style="margin-bottom:14px;"><span class="u-line"></span>Почему Astra Dent</div>
+      <h2 style="font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-.04em;max-width:540px;line-height:1.1;">Стандарты, которые меняют опыт лечения</h2>
+    </div>
+    <div class="feat-grid reveal">
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg></div>
+        <div class="feat-title">3D Диагностика</div>
+        <div class="feat-desc">КЛКТ-томография за 14 секунд. Точная картина зубо-челюстной системы до начала любого лечения.</div>
+        <div class="feat-num">01</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+        <div class="feat-title">Протоколы уровня ISO</div>
+        <div class="feat-desc">Стерилизация класса B, одноразовые расходники, контроль качества на каждом этапе лечения.</div>
+        <div class="feat-num">02</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+        <div class="feat-title">Безболезненно</div>
+        <div class="feat-desc">Анестетики нового поколения, компьютерная подача — лечение без дискомфорта и страха.</div>
+        <div class="feat-num">03</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></div>
+        <div class="feat-title">CAD/CAM в клинике</div>
+        <div class="feat-desc">Коронки и виниры изготавливаются прямо у нас с точностью ±5 мкм. Без внешней лаборатории.</div>
+        <div class="feat-num">04</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg></div>
+        <div class="feat-title">Детская программа</div>
+        <div class="feat-desc">Педодонты с опытом работы с тревожными детьми. Адаптация, игра, уверенность — с первого визита.</div>
+        <div class="feat-num">05</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div>
+        <div class="feat-title">Гарантия письменно</div>
+        <div class="feat-desc">До 5 лет на ортопедику, пожизненная гарантия производителя на имплантаты Nobel и Straumann.</div>
+        <div class="feat-num">06</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section id="services" class="section-dark">
+  <div class="container">
+    <div class="section-header reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;">
+      <div>
+        <div class="u-label" style="margin-bottom:14px;"><span class="u-line"></span>Направления</div>
+        <h2 style="font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;">Полный спектр<br/>стоматологии</h2>
+      </div>
+      <button onclick="openModal()" class="btn btn-blue btn-lg reveal reveal-d1">Записаться</button>
+    </div>
+    <div class="srv-list reveal">
+      <div class="srv-item">
+        <span class="srv-idx">01</span>
+        <div><div class="srv-name">Терапевтическая стоматология</div><div class="srv-tag">Лечение кариеса, пульпита, реставрация</div></div>
+        <div class="srv-arrow"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="srv-item">
+        <span class="srv-idx">02</span>
+        <div><div class="srv-name">Ортодонтия</div><div class="srv-tag">Брекеты, Invisalign, ретейнеры</div></div>
+        <div class="srv-arrow"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="srv-item">
+        <span class="srv-idx">03</span>
+        <div><div class="srv-name">Имплантация</div><div class="srv-tag">Nobel Biocare, Straumann — с гарантией</div></div>
+        <div class="srv-arrow"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="srv-item">
+        <span class="srv-idx">04</span>
+        <div><div class="srv-name">Эстетическая стоматология</div><div class="srv-tag">Виниры, коронки, отбеливание</div></div>
+        <div class="srv-arrow"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="srv-item">
+        <span class="srv-idx">05</span>
+        <div><div class="srv-name">Хирургия</div><div class="srv-tag">Удаление, синус-лифтинг, пластика дёсен</div></div>
+        <div class="srv-arrow"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="srv-item">
+        <span class="srv-idx">06</span>
+        <div><div class="srv-name">Детская стоматология</div><div class="srv-tag">Лечение с 3 лет, седация</div></div>
+        <div class="srv-arrow"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="srv-item">
+        <span class="srv-idx">07</span>
+        <div><div class="srv-name">Профессиональная гигиена</div><div class="srv-tag">Ультразвук, Air Flow, профилактика</div></div>
+        <div class="srv-arrow"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── COUNTERS ─── -->
+<section class="section-mid" style="padding:0">
+  <div class="counters-grid">
+    <div class="counter-cell reveal">
+      <div class="counter-n"><span class="count" data-target="12">0</span><span>+</span></div>
+      <div class="counter-l">лет в Астане</div>
+    </div>
+    <div class="counter-cell reveal reveal-d1">
+      <div class="counter-n"><span class="count" data-target="8000">0</span><span>+</span></div>
+      <div class="counter-l">пациентов</div>
+    </div>
+    <div class="counter-cell reveal reveal-d2">
+      <div class="counter-n"><span class="count" data-target="15">0</span></div>
+      <div class="counter-l">врачей экспертов</div>
+    </div>
+    <div class="counter-cell reveal reveal-d3">
+      <div class="counter-n"><span class="count" data-target="98">0</span><span>%</span></div>
+      <div class="counter-l">довольных пациентов</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about" class="section-dark" style="padding:0">
+  <div class="about-grid">
+    <div class="about-vis">
+      <div class="ring ring-1"></div>
+      <div class="ring ring-2"></div>
+      <div class="ring ring-3"></div>
+      <div class="about-center-icon">
+        <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.25"><path d="M12 2C8 2 4 5.5 4 10.5C4 14 5.5 16.5 8 18.5L9 21H15L16 18.5C18.5 16.5 20 14 20 10.5C20 5.5 16 2 12 2Z"/><circle cx="12" cy="10" r="2.5" stroke="none" fill="currentColor" opacity=".5"/></svg>
+      </div>
+      <!-- Floating data points -->
+      <div style="position:absolute;top:18%;left:8%;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(45,140,255,.6);border:1px solid var(--border-blue);padding:6px 10px;border-radius:100px;animation:float 6s ease-in-out infinite;">KLKT · 3D</div>
+      <div style="position:absolute;bottom:22%;right:8%;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(45,140,255,.6);border:1px solid var(--border-blue);padding:6px 10px;border-radius:100px;animation:float 8s ease-in-out infinite .5s;">Nobel · Straumann</div>
+      <div style="position:absolute;top:60%;left:12%;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.2);border:1px solid var(--border);padding:6px 10px;border-radius:100px;animation:float 7s ease-in-out infinite 1s;">ISO 13485</div>
+    </div>
+    <div class="about-text reveal">
+      <div class="u-label" style="margin-bottom:14px;"><span class="u-line"></span>О клинике</div>
+      <h2 style="font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-bottom:28px;">Медицина, где технология встречает заботу</h2>
+      <p style="font-size:15px;color:var(--w60);line-height:1.78;margin-bottom:20px;">Astra Dent основана с убеждением: точная диагностика и правильный протокол лечения важнее красивых слов. За 12 лет мы построили клинику, где каждое решение основано на данных — а не на интуиции.</p>
+      <div style="border-left:2px solid var(--blue);padding-left:20px;margin-bottom:28px;">
+        <p style="font-size:15px;color:var(--w60);line-height:1.78;">Используем материалы и импланты сертифицированных производителей: Nobel Biocare, Straumann, Ivoclar Vivadent. Оборудование обновляется каждые 3 года — мы следим за индустрией внимательнее, чем любой конкурент в Астане.</p>
+      </div>
+      <button onclick="openModal()" class="btn btn-blue btn-lg">
+        Записаться на консультацию
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DOCTORS ─── -->
+<section id="doctors" class="section-mid">
+  <div class="container">
+    <div class="section-header reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:52px;">
+      <div>
+        <div class="u-label" style="margin-bottom:14px;"><span class="u-line"></span>Команда</div>
+        <h2 style="font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;">Врачи с международной<br/>сертификацией</h2>
+      </div>
+    </div>
+    <div class="doc-grid reveal">
+      <div class="doc-card">
+        <div class="doc-img-wrap">
+          <div class="doc-img-bg">
+            <div class="doc-overlay"></div>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+              <svg viewBox="0 0 200 280" width="120" opacity=".12" fill="#2D8CFF"><ellipse cx="100" cy="220" rx="70" ry="55"/><circle cx="100" cy="80" r="55"/></svg>
+            </div>
+            <div style="position:absolute;top:16px;left:16px;background:var(--blue);color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;padding:4px 10px;border-radius:100px;">Главный врач</div>
+          </div>
+        </div>
+        <div class="doc-info">
+          <div class="doc-name">Айгерим Сейткали</div>
+          <div class="doc-spec">Хирург-имплантолог</div>
+          <div class="doc-exp">Стаж 14 лет · Nobel Biocare</div>
+          <button onclick="openModal()" class="doc-btn">Записаться <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-img-wrap">
+          <div class="doc-img-bg">
+            <div class="doc-overlay"></div>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+              <svg viewBox="0 0 200 280" width="120" opacity=".12" fill="#2D8CFF"><ellipse cx="100" cy="220" rx="70" ry="55"/><circle cx="100" cy="80" r="55"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="doc-info">
+          <div class="doc-name">Данияр Аскаров</div>
+          <div class="doc-spec">Ортодонт</div>
+          <div class="doc-exp">Стаж 10 лет · Invisalign Provider</div>
+          <button onclick="openModal()" class="doc-btn">Записаться <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-img-wrap">
+          <div class="doc-img-bg">
+            <div class="doc-overlay"></div>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+              <svg viewBox="0 0 200 280" width="120" opacity=".12" fill="#2D8CFF"><ellipse cx="100" cy="220" rx="70" ry="55"/><circle cx="100" cy="80" r="55"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="doc-info">
+          <div class="doc-name">Мадина Жумагали</div>
+          <div class="doc-spec">Эстетическая стоматология</div>
+          <div class="doc-exp">Стаж 8 лет · Реставрации E-max</div>
+          <button onclick="openModal()" class="doc-btn">Записаться <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-img-wrap">
+          <div class="doc-img-bg">
+            <div class="doc-overlay"></div>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+              <svg viewBox="0 0 200 280" width="120" opacity=".12" fill="#2D8CFF"><ellipse cx="100" cy="220" rx="70" ry="55"/><circle cx="100" cy="80" r="55"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="doc-info">
+          <div class="doc-name">Арман Бекенов</div>
+          <div class="doc-spec">Детский стоматолог</div>
+          <div class="doc-exp">Стаж 9 лет · Педодонтия</div>
+          <button onclick="openModal()" class="doc-btn">Записаться <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BEFORE / AFTER ─── -->
+<section id="results" class="section-dark">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="u-label" style="margin-bottom:14px;"><span class="u-line"></span>Результаты</div>
+      <h2 style="font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-bottom:16px;">До и После</h2>
+      <p style="font-size:15px;color:var(--w60);max-width:500px;">Перетащите ползунок, чтобы увидеть трансформацию. Реальные результаты наших пациентов.</p>
+    </div>
+    <div class="ba-grid reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <!-- BA slider 1 -->
+      <div>
+        <div class="ba-wrap" id="ba1" style="height:380px;">
+          <!-- AFTER -->
+          <div class="ba-after">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#0a1628 0%,#0d1f3c 100%);display:flex;align-items:center;justify-content:center;">
+              <svg viewBox="0 0 300 200" style="width:70%;opacity:.4">
+                <rect x="60" y="60" width="180" height="80" rx="40" fill="none" stroke="#2D8CFF" stroke-width="1.5"/>
+                <g transform="translate(90,85)">
+                  <rect x="0" y="0" width="18" height="30" rx="3" fill="#2D8CFF" opacity=".7"/>
+                  <rect x="22" y="0" width="18" height="35" rx="3" fill="#2D8CFF" opacity=".8"/>
+                  <rect x="44" y="0" width="18" height="33" rx="3" fill="#2D8CFF" opacity=".9"/>
+                  <rect x="66" y="0" width="18" height="35" rx="3" fill="#2D8CFF" opacity=".9"/>
+                  <rect x="88" y="0" width="18" height="33" rx="3" fill="#2D8CFF" opacity=".8"/>
+                  <rect x="110" y="0" width="18" height="28" rx="3" fill="#2D8CFF" opacity=".7"/>
+                </g>
+                <text x="150" y="170" text-anchor="middle" font-family="Manrope" font-size="11" fill="#2D8CFF" font-weight="700" letter-spacing="2" opacity=".8">ПОСЛЕ ЛЕЧЕНИЯ</text>
+              </svg>
+            </div>
+          </div>
+          <!-- BEFORE -->
+          <div class="ba-before" id="ba1-before" style="width:50%">
+            <div class="ba-before-inner">
+              <div style="width:100%;height:100%;position:absolute;top:0;left:0;background:linear-gradient(135deg,#1a0a0a 0%,#2a1010 100%);display:flex;align-items:center;justify-content:center;">
+                <svg viewBox="0 0 300 200" style="width:70%;opacity:.4">
+                  <rect x="60" y="60" width="180" height="80" rx="40" fill="none" stroke="#ff4444" stroke-width="1.5" opacity=".5"/>
+                  <g transform="translate(90,85)">
+                    <rect x="0" y="5" width="18" height="25" rx="3" fill="#888" opacity=".4"/>
+                    <rect x="22" y="0" width="18" height="35" rx="3" fill="#888" opacity=".5" transform="rotate(-3 31 17)"/>
+                    <rect x="44" y="3" width="18" height="30" rx="3" fill="#888" opacity=".4"/>
+                    <rect x="66" y="0" width="18" height="35" rx="3" fill="#888" opacity=".5" transform="rotate(3 75 17)"/>
+                    <rect x="88" y="4" width="18" height="28" rx="3" fill="#888" opacity=".4"/>
+                    <rect x="110" y="7" width="18" height="21" rx="3" fill="#888" opacity=".35"/>
+                  </g>
+                  <text x="150" y="170" text-anchor="middle" font-family="Manrope" font-size="11" fill="#888" font-weight="700" letter-spacing="2" opacity=".6">ДО ЛЕЧЕНИЯ</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <!-- Divider -->
+          <div class="ba-divider" id="ba1-div" style="left:50%">
+            <div class="ba-handle">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3"/></svg>
+            </div>
+          </div>
+          <span class="ba-label ba-label-before">До</span>
+          <span class="ba-label ba-label-after">После</span>
+        </div>
+        <div style="margin-top:14px;font-size:13px;color:var(--w30);text-align:center;">Выравнивание и виниры E-max</div>
+      </div>
+
+      <!-- BA slider 2 -->
+      <div>
+        <div class="ba-wrap" id="ba2" style="height:380px;">
+          <div class="ba-after">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#071a0e 0%,#0a2516 100%);display:flex;align-items:center;justify-content:center;">
+              <svg viewBox="0 0 300 200" style="width:70%;opacity:.4">
+                <path d="M80 100 Q150 50 220 100 Q200 140 150 150 Q100 140 80 100Z" fill="none" stroke="#2D8CFF" stroke-width="1.5"/>
+                <g transform="translate(95,90)">
+                  <rect x="0" y="0" width="16" height="28" rx="4" fill="#2D8CFF" opacity=".8"/>
+                  <rect x="20" y="-4" width="16" height="32" rx="4" fill="#2D8CFF" opacity=".9"/>
+                  <rect x="40" y="-2" width="16" height="30" rx="4" fill="#2D8CFF"/>
+                  <rect x="60" y="-4" width="16" height="32" rx="4" fill="#2D8CFF" opacity=".9"/>
+                  <rect x="80" y="0" width="16" height="28" rx="4" fill="#2D8CFF" opacity=".8"/>
+                </g>
+                <text x="150" y="172" text-anchor="middle" font-family="Manrope" font-size="11" fill="#2D8CFF" font-weight="700" letter-spacing="2" opacity=".8">ИМПЛАНТАЦИЯ</text>
+              </svg>
+            </div>
+          </div>
+          <div class="ba-before" id="ba2-before" style="width:50%">
+            <div class="ba-before-inner">
+              <div style="width:100%;height:100%;position:absolute;top:0;left:0;background:linear-gradient(135deg,#1a1206 0%,#2a1e08 100%);display:flex;align-items:center;justify-content:center;">
+                <svg viewBox="0 0 300 200" style="width:70%;opacity:.4">
+                  <path d="M80 100 Q150 50 220 100 Q200 140 150 150 Q100 140 80 100Z" fill="none" stroke="#888" stroke-width="1.5" opacity=".4"/>
+                  <g transform="translate(95,90)">
+                    <rect x="0" y="2" width="16" height="24" rx="4" fill="#666" opacity=".4"/>
+                    <rect x="20" y="-2" width="16" height="28" rx="4" fill="#666" opacity=".3"/>
+                    <rect x="40" y="8" width="16" height="18" rx="4" fill="#333" opacity=".4" stroke="#ff6666" stroke-width=".5"/>
+                    <rect x="60" y="-2" width="16" height="28" rx="4" fill="#666" opacity=".4"/>
+                    <rect x="80" y="2" width="16" height="24" rx="4" fill="#666" opacity=".35"/>
+                  </g>
+                  <text x="150" y="172" text-anchor="middle" font-family="Manrope" font-size="11" fill="#888" font-weight="700" letter-spacing="2" opacity=".5">ДО ЛЕЧЕНИЯ</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="ba-divider" id="ba2-div" style="left:50%">
+            <div class="ba-handle">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3"/></svg>
+            </div>
+          </div>
+          <span class="ba-label ba-label-before">До</span>
+          <span class="ba-label ba-label-after">После</span>
+        </div>
+        <div style="margin-top:14px;font-size:13px;color:var(--w30);text-align:center;">Одиночная имплантация Nobel</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── EQUIPMENT ─── -->
+<section id="equipment" class="section-mid">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="u-label" style="margin-bottom:14px;"><span class="u-line"></span>Технологии</div>
+      <h2 style="font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;">Оборудование,<br/>которому доверяют</h2>
+    </div>
+    <div class="eq-grid reveal">
+      <div class="eq-card">
+        <div class="eq-card-accent"></div>
+        <div class="eq-num">ДИАГНОСТИКА</div>
+        <div class="eq-title">КЛКТ 3D-томография</div>
+        <div class="eq-desc">Конусно-лучевая томография Planmeca ProMax. Снимок за 14 секунд, доза облучения — в 10 раз меньше традиционного рентгена. Разрешение 75 мкм.</div>
+      </div>
+      <div class="eq-card">
+        <div class="eq-card-accent"></div>
+        <div class="eq-num">ПРОТЕЗИРОВАНИЕ</div>
+        <div class="eq-title">CAD/CAM Система</div>
+        <div class="eq-desc">Интраоральный сканер 3Shape TRIOS 5. Цифровой слепок за 2 минуты вместо традиционного. Коронки и виниры — в клинике, точность ±5 мкм.</div>
+      </div>
+      <div class="eq-card">
+        <div class="eq-card-accent"></div>
+        <div class="eq-num">ХИРУРГИЯ</div>
+        <div class="eq-title">Лазерная система Fotona</div>
+        <div class="eq-desc">Двухволновой Er:YAG + Nd:YAG лазер. Малоинвазивная хирургия дёсен, фотодезинфекция, лазерное отбеливание — без боли и разрезов.</div>
+      </div>
+      <div class="eq-card">
+        <div class="eq-card-accent"></div>
+        <div class="eq-num">СТЕРИЛИЗАЦИЯ</div>
+        <div class="eq-title">Автоклав Melag Класс B</div>
+        <div class="eq-desc">Стерилизация по стандарту EN 13060. Валидированные циклы, журнал автоматической регистрации. Безопасность без компромиссов на каждом приёме.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── VIDEO TOUR ─── -->
+<section class="video-section">
+  <svg viewBox="0 0 1440 480" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35">
+    <defs><radialGradient id="vg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#2D8CFF" stop-opacity=".15"/><stop offset="100%" stop-color="#050505" stop-opacity="0"/></radialGradient></defs>
+    <rect width="1440" height="480" fill="#050505"/>
+    <rect width="1440" height="480" fill="url(#vg)"/>
+    <circle cx="720" cy="240" r="200" fill="none" stroke="#2D8CFF" stroke-width=".5" opacity=".15"><animate attributeName="r" values="200;220;200" dur="8s" repeatCount="indefinite"/></circle>
+    <circle cx="720" cy="240" r="300" fill="none" stroke="#2D8CFF" stroke-width=".5" opacity=".07"><animate attributeName="r" values="300;330;300" dur="11s" repeatCount="indefinite"/></circle>
+  </svg>
+  <div class="video-content reveal">
+    <div class="play-btn" onclick="alert('Видео-тур: добавьте ссылку на реальное видео')">
+      <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24" color="#2D8CFF"><path d="M8 5v14l11-7z"/></svg>
+    </div>
+    <div class="u-label" style="margin-bottom:12px;justify-content:center;display:flex;align-items:center;gap:8px;"><span class="u-line"></span>Видео-тур</div>
+    <h3 style="font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;letter-spacing:-.04em;margin-bottom:12px;">Посмотрите клинику изнутри</h3>
+    <p style="font-size:15px;color:var(--w60);">Современные кабинеты, стерильность, оборудование — ещё до первого визита</p>
+  </div>
+</section>
+
+<!-- ─── REVIEWS ─── -->
+<section class="section-dark">
+  <div class="container">
+    <div class="section-header reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:48px;">
+      <div>
+        <div class="u-label" style="margin-bottom:14px;"><span class="u-line"></span>Отзывы</div>
+        <h2 style="font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;">Слова пациентов</h2>
+      </div>
+      <div class="rev-controls">
+        <button class="rev-btn" onclick="revPrev()"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+        <button class="rev-btn" onclick="revNext()"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        <button class="rev-dot on" onclick="revGo(0)"></button>
+        <button class="rev-dot" onclick="revGo(1)"></button>
+      </div>
+    </div>
+    <div class="rev-track-wrap reveal">
+      <div class="rev-track" id="rev-track">
+        <div class="rev-slide">
+          <div class="rev-card">
+            <div class="rev-stars">★★★★★</div>
+            <div class="rev-text">"Долго искала хорошего имплантолога. В Astra Dent провели бесплатную КТ, подробно объяснили план. Результатом очень довольна — имплант прижился идеально."</div>
+            <div class="rev-author"><div class="rev-avatar">А</div><div><div class="rev-name">Асель К.</div><div class="rev-meta">Имплантация, 2024</div></div></div>
+          </div>
+          <div class="rev-card">
+            <div class="rev-stars">★★★★★</div>
+            <div class="rev-text">"Брекеты ставил у Данияра — 18 месяцев. Доктор всегда был доступен, корректировал план. Сейчас улыбаюсь намного увереннее. Invisalign изменил мою жизнь."</div>
+            <div class="rev-author"><div class="rev-avatar">Т</div><div><div class="rev-name">Тимур Р.</div><div class="rev-meta">Ортодонтия, 2025</div></div></div>
+          </div>
+          <div class="rev-card">
+            <div class="rev-stars">★★★★★</div>
+            <div class="rev-text">"Привожу сюда детей — 4 и 8 лет. Доктор Арман настоящий профессионал. Дети идут к врачу без слёз, это вообще было невозможно раньше в других клиниках."</div>
+            <div class="rev-author"><div class="rev-avatar">Н</div><div><div class="rev-name">Нургуль М.</div><div class="rev-meta">Детская, 2025</div></div></div>
+          </div>
+        </div>
+        <div class="rev-slide">
+          <div class="rev-card">
+            <div class="rev-stars">★★★★★</div>
+            <div class="rev-text">"Виниры E-max у Мадины — это искусство. Сначала цифровое моделирование, примерка, и только потом финальная работа. Зубы выглядят абсолютно натурально."</div>
+            <div class="rev-author"><div class="rev-avatar">Г</div><div><div class="rev-name">Гульнара А.</div><div class="rev-meta">Виниры E-max, 2025</div></div></div>
+          </div>
+          <div class="rev-card">
+            <div class="rev-stars">★★★★★</div>
+            <div class="rev-text">"Боялась удаления зуба мудрости всю жизнь. Айгерим провела операцию за 15 минут — я не почувствовала ничего кроме лёгкого давления. Заживление прошло в 2 дня."</div>
+            <div class="rev-author"><div class="rev-avatar">З</div><div><div class="rev-name">Зарина Н.</div><div class="rev-meta">Хирургия, 2025</div></div></div>
+          </div>
+          <div class="rev-card">
+            <div class="rev-stars">★★★★★</div>
+            <div class="rev-text">"Лазерная чистка — это откровение. Ультразвук, Air Flow и полировка за один приём. Зубы как новые. Записался на постоянную профилактику раз в полгода."</div>
+            <div class="rev-author"><div class="rev-avatar">С</div><div><div class="rev-name">Серик Д.</div><div class="rev-meta">Гигиена, 2024</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PARALLAX / PHILOSOPHY ─── -->
+<section class="parallax-section">
+  <div class="parallax-bg" id="para-bg"></div>
+  <div class="parallax-content">
+    <div class="reveal">
+      <div class="u-label" style="margin-bottom:14px;"><span class="u-line"></span>Философия</div>
+      <h2 style="font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-bottom:20px;">Лечим проблему,<br/>а не симптом.</h2>
+      <p style="font-size:15px;color:var(--w60);line-height:1.78;max-width:440px;">Каждый план лечения — это документ, обоснованный снимками и диагностикой. Мы не назначаем больше, чем нужно. И никогда меньше, чем необходимо.</p>
+    </div>
+    <div class="parallax-visual reveal reveal-d1">
+      <div style="text-align:center;padding:40px;">
+        <div class="ring ring-1" style="position:relative;margin:0 auto;"></div>
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);">Протокол лечения</div>
+          <div style="display:flex;flex-direction:column;gap:8px;width:80%;max-width:260px;">
+            <div style="background:var(--w08);border:1px solid var(--border);border-radius:2px;padding:10px 14px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;"><span style="color:var(--blue);font-size:11px;font-weight:800;">01</span> Диагностика КЛКТ</div>
+            <div style="background:var(--w08);border:1px solid var(--border);border-radius:2px;padding:10px 14px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;"><span style="color:var(--blue);font-size:11px;font-weight:800;">02</span> План лечения</div>
+            <div style="background:var(--blue-dim);border:1px solid var(--border-blue);border-radius:2px;padding:10px 14px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;color:var(--blue);"><span style="font-size:11px;font-weight:800;">03</span> Лечение</div>
+            <div style="background:var(--w08);border:1px solid var(--border);border-radius:2px;padding:10px 14px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;"><span style="color:var(--blue);font-size:11px;font-weight:800;">04</span> Контроль</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<section id="faq-section" class="section-mid">
+  <div class="container">
+    <div class="faq-grid">
+      <div class="reveal">
+        <div class="u-label" style="margin-bottom:14px;"><span class="u-line"></span>FAQ</div>
+        <h2 style="font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-bottom:24px;">Частые вопросы</h2>
+        <p style="font-size:15px;color:var(--w60);line-height:1.78;margin-bottom:32px;">Не нашли ответ? Напишите нам — ответим быстро.</p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a href="tel:+77018889360" class="btn btn-blue btn-lg" style="justify-content:center;">Позвонить</a>
+          <a href="https://wa.me/77018889360" target="_blank" class="btn btn-ghost btn-lg" style="justify-content:center;">WhatsApp</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="faq-item">
+          <button class="faq-q" onclick="faqToggle(this)">Сколько стоит первичная консультация?<span class="faq-icon">+</span></button>
+          <div class="faq-a">Первичная консультация у нас бесплатная. Врач осмотрит полость рта, даст предварительное заключение и составит ориентировочный план лечения без обязательств.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="faqToggle(this)">Больно ли лечить зубы?<span class="faq-icon">+</span></button>
+          <div class="faq-a">Мы используем анестетики нового поколения (Ультракаин DS Forte, Убистезин Форте) и технику компьютерной подачи. Для тревожных пациентов — седация закисью азота или внутривенная.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="faqToggle(this)">Какая гарантия на работу?<span class="faq-icon">+</span></button>
+          <div class="faq-a">Терапия — 2 года. Ортопедика (коронки, виниры) — 5 лет. Имплантаты Nobel и Straumann — пожизненная гарантия производителя. Гарантийный документ выдаётся письменно.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="faqToggle(this)">Принимаете ли детей?<span class="faq-icon">+</span></button>
+          <div class="faq-a">Да, с 3 лет. Наш педодонт работает по методике адаптации без давления. Детский кабинет оборудован особым образом — лечение превращается в управляемый опыт, а не травму.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="faqToggle(this)">Работаете ли вы в выходные?<span class="faq-icon">+</span></button>
+          <div class="faq-a">Ежедневно с 09:00 до 21:00, включая субботу и воскресенье. Мы не делаем выходных, потому что зубная боль тоже не делает.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="faqToggle(this)">Как попасть на приём?<span class="faq-icon">+</span></button>
+          <div class="faq-a">Позвоните +7 701 888 93 60, напишите в WhatsApp или нажмите «Записаться» на сайте — администратор свяжется в течение 10 минут и подберёт удобное время.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── CONTACTS ─── -->
+<section id="contacts" class="section-dark" style="padding:0;">
+  <div class="contacts-grid">
+    <div class="contacts-info reveal">
+      <div class="u-label" style="margin-bottom:32px;"><span class="u-line"></span>Контакты</div>
+      <div class="contact-item">
+        <div class="contact-label">Адрес</div>
+        <div class="contact-val" style="font-size:17px;">г. Астана, Казахстан</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Телефон</div>
+        <div class="contact-val"><a href="tel:+77018889360">+7 701 888 93 60</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Мессенджер</div>
+        <div class="contact-val"><a href="https://wa.me/77018889360" target="_blank">WhatsApp</a></div>
+        <div class="contact-sub">Отвечаем в течение 10 минут</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Режим работы</div>
+        <div class="contact-val" style="font-size:17px;">09:00 — 21:00</div>
+        <div class="contact-sub">Ежедневно · без выходных</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+        <a href="tel:+77018889360" class="btn btn-blue btn-lg" style="justify-content:center;">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 5h2l3 6-1.5 2.5A14 14 0 0014.5 19L17 17.5l6 3v2a2 2 0 01-2 2A18 18 0 013 5z"/></svg>
+          Позвонить
+        </a>
+        <a href="https://wa.me/77018889360" target="_blank" class="btn btn-ghost btn-lg" style="justify-content:center;">WhatsApp</a>
+      </div>
+    </div>
+    <div class="contacts-map">
+      <div class="map-inner">
+        <a href="https://yandex.kz/maps/ru/org/astra_dent/187442505292/?lang=ru&utm_medium=mapframe&utm_source=maps" style="display:none">Astra Dent</a>
+        <iframe src="https://yandex.kz/map-widget/v1/org/astra_dent/187442505292/?ll=71.432100%2C51.107593&z=16" width="100%" height="480" frameborder="0" allowfullscreen="true" style="display:block;width:100%;filter:grayscale(1) invert(1) contrast(.85) brightness(.85)"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA BAND ─── -->
+<div class="cta-band">
+  <div class="cta-h">Готовы к идеальной улыбке?</div>
+  <div class="cta-sub">Запишитесь на бесплатную консультацию прямо сейчас</div>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+    <button onclick="openModal()" class="btn-white">
+      Записаться бесплатно
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+    <a href="https://wa.me/77018889360" target="_blank" class="btn-white-ghost">WhatsApp</a>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+          <div style="width:32px;height:32px;border:1px solid var(--blue);border-radius:3px;display:flex;align-items:center;justify-content:center;">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#2D8CFF" stroke-width="2"><path d="M12 2C8 2 4 5.5 4 10.5C4 14 5.5 16.5 8 18.5L9 21H15L16 18.5C18.5 16.5 20 14 20 10.5C20 5.5 16 2 12 2Z"/></svg>
+          </div>
+          <span style="font-size:15px;font-weight:800;letter-spacing:.04em;">ASTRA DENT</span>
+        </div>
+        <p style="font-size:14px;color:var(--w30);line-height:1.75;max-width:240px;">Технологичная стоматологическая клиника в Астане. Европейские стандарты с 2012 года.</p>
+        <div style="margin-top:20px;font-size:14px;color:var(--w60);font-weight:600;">+7 701 888 93 60</div>
+      </div>
+      <div>
+        <div class="footer-col-label">Услуги</div>
+        <a href="#services" class="footer-link">Терапия</a>
+        <a href="#services" class="footer-link">Имплантация</a>
+        <a href="#services" class="footer-link">Ортодонтия</a>
+        <a href="#services" class="footer-link">Протезирование</a>
+        <a href="#services" class="footer-link">Детская</a>
+      </div>
+      <div>
+        <div class="footer-col-label">Клиника</div>
+        <a href="#about" class="footer-link">О нас</a>
+        <a href="#doctors" class="footer-link">Врачи</a>
+        <a href="#equipment" class="footer-link">Технологии</a>
+        <a href="#results" class="footer-link">Результаты</a>
+      </div>
+      <div>
+        <div class="footer-col-label">Запись</div>
+        <a href="tel:+77018889360" class="footer-link">Позвонить</a>
+        <a href="https://wa.me/77018889360" class="footer-link" target="_blank">WhatsApp</a>
+        <div style="font-size:13px;color:var(--w30);margin-top:8px;line-height:1.7;">09:00–21:00<br/>Ежедневно</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 Astra Dent. Все права защищены.</div>
+      <div>Астана, Казахстан</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── MODAL ─── -->
+<div id="modal">
+  <div id="modal-backdrop" onclick="closeModal()"></div>
+  <div id="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Закрыть">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+
+    <div id="modal-form-wrap">
+      <div style="width:40px;height:40px;border:1px solid var(--border-blue);border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--blue);margin-bottom:20px;">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8 2 4 5.5 4 10.5C4 14 5.5 16.5 8 18.5L9 21H15L16 18.5C18.5 16.5 20 14 20 10.5C20 5.5 16 2 12 2Z"/></svg>
+      </div>
+      <div class="u-label" style="margin-bottom:10px;">Astra Dent · Астана</div>
+      <h2 style="font-size:22px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px;">Бесплатная консультация</h2>
+      <p style="font-size:14px;color:var(--w60);margin-bottom:28px;line-height:1.6;">Оставьте контакты — перезвоним в течение 15 минут и запишем в удобное время.</p>
+
+      <label class="modal-label">Ваше имя</label>
+      <input type="text" id="m-name" class="modal-input" placeholder="Как вас зовут?"/>
+      <label class="modal-label">Телефон</label>
+      <input type="tel" id="m-phone" class="modal-input" placeholder="+7 ___ ___ __ __"/>
+      <button onclick="submitModal()" class="btn btn-blue btn-lg" style="width:100%;justify-content:center;padding:15px;">
+        Записаться
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <div class="modal-agree">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</div>
+    </div>
+
+    <div id="modal-success">
+      <div class="success-icon">
+        <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h3 style="font-size:20px;font-weight:800;letter-spacing:-.03em;margin-bottom:10px;">Заявка отправлена!</h3>
+      <p style="font-size:14px;color:var(--w60);line-height:1.6;">Администратор свяжется с вами в течение 15 минут для подтверждения записи.</p>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+</style>
+
+<script>
+// ── Cursor ──
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)})();
+document.querySelectorAll('a,button,[onclick]').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='12px';cur.style.height='12px';ring.style.width='52px';ring.style.height='52px';ring.style.borderColor='rgba(45,140,255,.5)'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='8px';cur.style.height='8px';ring.style.width='36px';ring.style.height='36px';ring.style.borderColor='rgba(45,140,255,.25)'});
+});
+
+// ── Nav ──
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40));
+
+// ── Mobile menu ──
+function toggleMob(){document.getElementById('mob-menu').classList.toggle('open')}
+function closeMob(){document.getElementById('mob-menu').classList.remove('open')}
+
+// ── Reveal ──
+const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -48px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// ── Counters ──
+const coObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){animCount(e.target);coObs.unobserve(e.target)}})},{threshold:.5});
+document.querySelectorAll('.count').forEach(el=>coObs.observe(el));
+function animCount(el){
+  const target=+el.dataset.target;
+  const dur=1600;
+  const start=performance.now();
+  function step(now){
+    const p=Math.min((now-start)/dur,1);
+    const ease=1-Math.pow(1-p,3);
+    el.textContent=Math.round(ease*target).toLocaleString('ru');
+    if(p<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+// ── Before/After ──
+function initBA(wrapId,beforeId,divId){
+  const wrap=document.getElementById(wrapId);
+  const before=document.getElementById(beforeId);
+  const div=document.getElementById(divId);
+  if(!wrap)return;
+  let drag=false;
+  function move(x){
+    const r=wrap.getBoundingClientRect();
+    const pct=Math.min(Math.max((x-r.left)/r.width*100,2),98);
+    before.style.width=pct+'%';
+    div.style.left=pct+'%';
+  }
+  wrap.addEventListener('mousedown',e=>{drag=true;move(e.clientX)});
+  window.addEventListener('mousemove',e=>{if(drag)move(e.clientX)});
+  window.addEventListener('mouseup',()=>drag=false);
+  wrap.addEventListener('touchstart',e=>{drag=true;move(e.touches[0].clientX)},{passive:true});
+  window.addEventListener('touchmove',e=>{if(drag)move(e.touches[0].clientX)},{passive:true});
+  window.addEventListener('touchend',()=>drag=false);
+}
+initBA('ba1','ba1-before','ba1-div');
+initBA('ba2','ba2-before','ba2-div');
+
+// ── Reviews ──
+let revCur=0;
+const revT=document.getElementById('rev-track');
+function revUpdate(){
+  revT.style.transform=`translateX(-${revCur*100}%)`;
+  document.querySelectorAll('.rev-dot').forEach((d,i)=>d.classList.toggle('on',i===revCur));
+}
+function revNext(){revCur=(revCur+1)%2;revUpdate()}
+function revPrev(){revCur=(revCur-1+2)%2;revUpdate()}
+function revGo(n){revCur=n;revUpdate()}
+setInterval(revNext,6000);
+
+// ── FAQ ──
+function faqToggle(btn){
+  const item=btn.parentElement;
+  const open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!open)item.classList.add('open');
+}
+
+// ── Parallax ──
+const paraBg=document.getElementById('para-bg');
+window.addEventListener('scroll',()=>{
+  if(!paraBg)return;
+  const rect=paraBg.parentElement.getBoundingClientRect();
+  if(rect.bottom>0&&rect.top<window.innerHeight){
+    const progress=(window.innerHeight-rect.top)/(window.innerHeight+rect.height);
+    paraBg.style.transform=`translateY(${(progress-.5)*60}px)`;
+  }
+},{passive:true});
+
+// ── Modal ──
+const modal=document.getElementById('modal');
+function openModal(){modal.classList.add('show');document.body.style.overflow='hidden'}
+function closeModal(){modal.classList.remove('show');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function submitModal(){
+  const name=document.getElementById('m-name').value.trim();
+  const phone=document.getElementById('m-phone').value.trim();
+  if(!name){document.getElementById('m-name').style.borderColor='#ff4444';return}
+  if(!phone){document.getElementById('m-phone').style.borderColor='#ff4444';return}
+  const msg=encodeURIComponent(`Новая заявка — Astra Dent\n\nИмя: ${name}\nТелефон: ${phone}\nИсточник: Сайт Astra Dent`);
+  window.open(`https://wa.me/77018889360?text=${msg}`,'_blank');
+  document.getElementById('modal-form-wrap').style.display='none';
+  document.getElementById('modal-success').style.display='block';
+  setTimeout(()=>{
+    closeModal();
+    setTimeout(()=>{
+      document.getElementById('modal-form-wrap').style.display='block';
+      document.getElementById('modal-success').style.display='none';
+      document.getElementById('m-name').value='';
+      document.getElementById('m-phone').value='';
+    },400);
+  },3000);
+}
+
+// ── Auto modal (24h) ──
+(function(){
+  const k='ad_modal_v2',last=localStorage.getItem(k),now=Date.now();
+  if(!last||now-+last>86400000){setTimeout(()=>{openModal();localStorage.setItem(k,now)},3000)}
+})();
+
+// ── Phone format ──
+document.getElementById('m-phone').addEventListener('input',function(){
+  this.style.borderColor='';
+  let v=this.value.replace(/\D/g,'');
+  if(v[0]==='7'||v[0]==='8')v=v.slice(1);
+  if(v.length>10)v=v.slice(0,10);
+  let f='+7';
+  if(v.length>0)f+=' '+v.slice(0,3);
+  if(v.length>3)f+=' '+v.slice(3,6);
+  if(v.length>6)f+=' '+v.slice(6,8);
+  if(v.length>8)f+=' '+v.slice(8,10);
+  this.value=f;
+});
+document.getElementById('m-name').addEventListener('input',function(){this.style.borderColor=''});
+</script>
+</body>
+</html>
